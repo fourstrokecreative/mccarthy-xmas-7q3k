@@ -7,7 +7,7 @@
 <meta name="description" content="You’re invited to A Very McCarthy Christmas. Saturday 12 December, from 3pm, at 10 View Street, The Entrance.">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#E15A4A">
+<meta name="theme-color" content="#2A0B3D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Annalisa McCarthy Studio">
 <meta property="og:title" content="A Very McCarthy Christmas">
@@ -24,32 +24,36 @@
 <link rel="canonical" href="https://fourstrokecreative.github.io/mccarthy-xmas-7q3k/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Lilita+One&family=Pacifico&family=Righteous&family=Nunito:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pacifico&family=Righteous&family=Yellowtail&family=Nunito:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#F6E6C8;
-  --paper:#FBF1D8;
-  --ink:#2C1B12;
-  --ink-soft:#5A3E2E;
-  --coral:#E15A4A;
-  --coral-deep:#C44738;
-  --mustard:#E0A92A;
-  --mustard-deep:#C48E16;
-  --teal:#187A76;
-  --teal-deep:#0F5B58;
-  --tangerine:#F08C3A;
-  --seafoam:#7BB8A8;
-  --pine:#2E6B4F;
-  --f-display:"Fugaz One","Arial Black",system-ui,sans-serif;
-  --f-poster:"Lilita One",Impact,system-ui,sans-serif;
+  --sky-deep:#16061F;
+  --sky:#2A0B3D;
+  --magenta:#C4458A;
+  --magenta-deep:#8B1E62;
+  --pink:#F4A3C7;
+  --pink-hot:#E86BA8;
+  --teal:#1C6B78;
+  --teal-deep:#0E3F4A;
+  --gold:#F0C94A;
+  --gold-soft:#FFE28A;
+  --sand:#F4E4C4;
+  --sand-deep:#E4CDA0;
+  --cream:#FFF6EA;
+  --paper:#FFF8EE;
+  --ink:#2A1630;
+  --ink-soft:#5A3A4A;
+  --bauble:#E23B3B;
+  --f-display:"Lilita One",Impact,system-ui,sans-serif;
   --f-kicker:"Righteous",system-ui,sans-serif;
   --f-script:"Pacifico","Brush Script MT",cursive;
+  --f-hand:"Yellowtail","Pacifico",cursive;
   --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   --card-w:min(92vw,540px);
   --post-w:min(90vw,400px);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--teal-deep);color:var(--ink)}
+html,body{margin:0;padding:0;background:var(--sky-deep);color:var(--ink)}
 html{min-height:100%}
 body{
   min-height:100svh;
@@ -58,20 +62,20 @@ body{
   text-rendering:optimizeLegibility;
   overflow-x:hidden;
   background:
-    radial-gradient(900px 520px at 50% -10%, #2a9a94 0%, transparent 60%),
-    radial-gradient(700px 500px at 110% 90%, #c44738 0%, transparent 50%),
-    radial-gradient(600px 420px at -10% 80%, #c48e16 0%, transparent 55%),
-    var(--teal-deep);
+    radial-gradient(900px 520px at 50% -8%, #6B1B6B 0%, transparent 58%),
+    radial-gradient(700px 480px at 110% 85%, #8B1E62 0%, transparent 50%),
+    radial-gradient(640px 420px at -15% 90%, #1C6B78 0%, transparent 55%),
+    linear-gradient(180deg, #1A0730 0%, #2A0B3D 40%, #3A1458 70%, #16061F 100%);
 }
 .grain,.halftone{position:fixed;inset:0;pointer-events:none;z-index:30}
 .grain{
-  opacity:.22;
-  mix-blend-mode:multiply;
+  opacity:.2;
+  mix-blend-mode:soft-light;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 .halftone{
-  opacity:.08;
-  background-image:radial-gradient(var(--ink) .7px, transparent .8px);
+  opacity:.05;
+  background-image:radial-gradient(#fff .6px, transparent .7px);
   background-size:5px 5px;
 }
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
@@ -81,9 +85,19 @@ body{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:max(22px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
 }
-.wave-trim{width:var(--post-w);height:28px;margin:0 auto 14px;display:block}
-.page:has(.is-open) .wave-trim.bottom,
-.wave-trim.bottom{margin:14px auto 0}
+.sky-stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{
+  fill:#FFE28A;opacity:.8;
+  animation:twinkle 2.6s ease-in-out infinite;
+  transform-origin:center;
+  transform-box:fill-box;
+}
+.star.s2{animation-delay:.7s;fill:#fff}
+.star.s3{animation-delay:1.4s;fill:#F4A3C7}
+@keyframes twinkle{
+  0%,100%{opacity:.25;transform:scale(.75)}
+  50%{opacity:1;transform:scale(1)}
+}
 .stage{position:relative;width:var(--post-w);display:flex;flex-direction:column;align-items:center;overflow:hidden}
 .stage.is-open{overflow:visible;width:var(--card-w)}
 .postcard{
@@ -91,22 +105,38 @@ body{
   cursor:pointer;-webkit-tap-highlight-color:transparent;appearance:none;
   font:inherit;color:inherit;text-align:center;z-index:3;
 }
-.postcard:focus-visible{outline:3px solid var(--mustard);outline-offset:6px}
+.postcard:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
 .pc-face{
-  position:relative;display:block;background:var(--paper);
-  border:6px solid var(--ink);
-  box-shadow:0 0 0 4px var(--mustard),0 0 0 8px var(--coral),0 18px 0 var(--teal-deep),0 26px 40px rgba(0,0,0,.28);
-  overflow:hidden;min-height:430px;padding:18px 16px 20px;
+  position:relative;display:block;
+  border:7px solid #2A1630;
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 0 8px var(--magenta),
+    0 18px 0 rgba(14,8,24,.55),
+    0 28px 48px rgba(0,0,0,.4);
+  overflow:hidden;
+  min-height:430px;
+  padding:16px 14px 18px;
+  background:
+    linear-gradient(180deg,
+      #1B0836 0%,
+      #4A1468 28%,
+      #C4458A 48%,
+      #F4A3C7 58%,
+      #7BB8C4 66%,
+      #2A7A86 74%,
+      #F4E4C4 82%,
+      #E8D4A4 100%);
 }
-.pc-face::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(44,27,18,.28);pointer-events:none}
-.sunburst{
-  position:absolute;left:50%;top:42%;width:160%;height:0;padding-bottom:160%;
-  transform:translate(-50%,-50%);
-  background:repeating-conic-gradient(from 8deg, rgba(224,169,42,.55) 0 8deg, rgba(240,140,58,.2) 8deg 16deg);
-  mask-image:radial-gradient(circle, #000 0 28%, transparent 70%);
-  -webkit-mask-image:radial-gradient(circle, #000 0 28%, transparent 70%);
-  pointer-events:none;
+.pc-face::before{
+  content:"";position:absolute;inset:8px;
+  border:1.5px dashed rgba(255,226,138,.45);
+  pointer-events:none;z-index:4;
 }
+.pc-scene{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.light{animation:twinkle 1.8s ease-in-out infinite;filter:drop-shadow(0 0 3px #FFE28A)}
+.light:nth-child(odd){animation-delay:.6s}
+.light:nth-child(3n){animation-delay:1.1s}
 .pc-head{
   position:relative;z-index:2;
   display:grid;
@@ -115,74 +145,109 @@ body{
   column-gap:10px;
   align-items:start;
   text-align:left;
-  margin:0 0 8px;
+  margin:0 0 6px;
 }
 .stamp{
   grid-column:2;grid-row:1 / span 2;
-  width:72px;height:86px;
-  background:var(--paper);border:3px solid var(--coral);box-shadow:3px 3px 0 var(--teal);
-  padding:5px 4px 4px;color:var(--coral-deep);line-height:1;flex-shrink:0;
+  width:70px;height:84px;
+  background:var(--cream);border:3px solid var(--bauble);box-shadow:3px 3px 0 var(--gold);
+  padding:5px 4px 4px;color:var(--magenta-deep);line-height:1;flex-shrink:0;
 }
 .stamp svg{display:block;margin:0 auto 3px;width:28px;height:32px}
 .stamp b{display:block;font:700 .48rem/1 var(--f-kicker);letter-spacing:.08em;text-align:center}
-.stamp em{display:block;font:700 .7rem/1.1 var(--f-poster);font-style:normal;text-align:center;letter-spacing:.02em;margin-top:3px}
-.pc-kicker{grid-column:1;display:block;font:400 .78rem/1 var(--f-kicker);letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:4px 0 8px}
-.pc-place{grid-column:1;display:block;font:400 1.55rem/1 var(--f-poster);color:var(--coral-deep);letter-spacing:.04em;text-transform:uppercase;margin:0;text-shadow:2px 2px 0 var(--mustard)}
-.pc-title{position:relative;z-index:1;display:block;font:400 1.85rem/1.05 var(--f-display);color:var(--ink);margin:10px 4px 2px;text-shadow:2px 2px 0 var(--mustard);text-wrap:balance}
-.pc-beer{position:relative;z-index:1;display:block;font:400 1.45rem/1.15 var(--f-script);color:var(--coral-deep);margin:.15rem 0 .85rem}
-.umbrellas{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin:6px 0 2px}
-.umbrellas svg{width:70px;height:78px;display:block}
-.pc-waves{position:relative;z-index:1;display:block;width:100%;height:28px;margin-top:4px}
-.hint{margin:18px 0 0;font:400 .8rem/1 var(--f-kicker);letter-spacing:.22em;text-transform:uppercase;color:#F6E6C8;text-shadow:0 1px 0 rgba(0,0,0,.45);animation:pulse 2.2s ease-in-out infinite;pointer-events:none;text-align:center}
+.stamp em{display:block;font:700 .7rem/1.1 var(--f-display);font-style:normal;text-align:center;letter-spacing:.02em;margin-top:3px}
+.pc-kicker{grid-column:1;display:block;font:400 .72rem/1 var(--f-kicker);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin:4px 0 6px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pc-place{grid-column:1;display:block;font:400 1.45rem/1 var(--f-display);color:#FFF6EA;letter-spacing:.04em;text-transform:uppercase;margin:0;text-shadow:2px 2px 0 #8B1E62}
+.pc-title{position:relative;z-index:2;display:block;font:400 1.85rem/1.05 var(--f-display);color:#FFF6EA;margin:8px 4px 10px;text-shadow:2px 3px 0 #8B1E62, 0 8px 18px rgba(22,6,31,.35);text-wrap:balance}
+.palm{
+  position:absolute;z-index:2;pointer-events:none;
+  width:170px;height:300px;overflow:visible;
+}
+.palm-l{left:-48px;top:100px}
+.palm-r{right:-56px;top:132px;width:180px}
+.pc-palms{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;height:118px;margin:0 -8px 2px;pointer-events:none}
+.pc-palms svg{width:48%;height:124px;overflow:visible;display:block}
+.pc-sand{position:relative;z-index:2;width:calc(100% + 28px);margin:2px -14px -18px -14px;height:84px}
+.pc-sand .sand-fill,.pc-sand .sand-bits{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.card-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.polaroid{
+  position:relative;z-index:3;display:block;
+  width:68%;
+  margin:4px auto 6px;
+  background:#FFF8EE;
+  padding:8px 8px 30px;
+  box-shadow:0 14px 28px rgba(16,6,28,.4), 0 0 0 1px rgba(42,22,48,.12);
+  transform:none;
+}
+.polaroid img{
+  display:block;width:100%;height:auto;
+  filter:sepia(.22) saturate(.88) contrast(1.06) brightness(1.03);
+}
+.polaroid .cap{
+  display:block;margin-top:7px;
+  font:400 1.35rem/1 var(--f-hand);
+  color:#7A2A4A;text-align:center;
+}
+.tape{
+  position:absolute;z-index:4;
+  width:74px;height:24px;
+  background:linear-gradient(180deg, rgba(255,236,190,.9), rgba(232,196,110,.7));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 1px 3px rgba(0,0,0,.18);
+}
+.tape.t1{top:-10px;left:28%;transform:rotate(-8deg);width:86px}
+.tape.t2{top:-8px;right:12%;transform:rotate(18deg);width:56px}
+.pc-beer{position:relative;z-index:3;display:block;font:400 1.4rem/1.15 var(--f-script);color:#6B1648;margin:.35rem 0 .15rem;text-shadow:none}
+.hint{margin:18px 0 0;font:400 .8rem/1 var(--f-kicker);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);text-shadow:0 1px 0 rgba(0,0,0,.55);animation:pulse 2.2s ease-in-out infinite;pointer-events:none;text-align:center}
 @keyframes pulse{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
 .letter{
   position:absolute;left:50%;top:50%;width:var(--card-w);
   transform:translate(-50%,-40%) scale(.86);opacity:0;visibility:hidden;pointer-events:none;z-index:2;
-  background:var(--paper);border:6px solid var(--ink);
-  box-shadow:0 0 0 4px var(--mustard),0 0 0 8px var(--teal),0 22px 50px rgba(0,0,0,.28);
+  background:var(--paper);border:7px solid #2A1630;
+  box-shadow:0 0 0 3px var(--gold),0 0 0 8px var(--magenta),0 22px 50px rgba(0,0,0,.4);
   padding:26px 18px 28px;text-align:center;overflow:hidden;
   transition:opacity .55s ease, transform .85s cubic-bezier(.16,.8,.26,1);
+  color:var(--ink);
 }
-.letter::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(44,27,18,.22);pointer-events:none}
-.letter .sunburst{top:110px;opacity:.85}
-.letter .eyebrow{position:relative;z-index:1;font:400 .72rem/1 var(--f-kicker);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:6px 0 8px}
-.letter h1{position:relative;z-index:1;font:400 2.05rem/1.05 var(--f-display);margin:0 0 .35rem;color:var(--ink);text-shadow:2px 2px 0 var(--mustard);text-wrap:balance}
-.subhead{position:relative;z-index:1;font:400 1.05rem/1.25 var(--f-kicker);letter-spacing:.03em;color:var(--teal-deep);margin:0 0 .35rem}
-.kicker-script{position:relative;z-index:1;font:400 1.5rem/1.15 var(--f-script);color:var(--coral-deep);margin:0 0 .95rem}
-.hero-illo{position:relative;z-index:1;margin:0 0 1.15rem;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--tangerine);overflow:hidden;background:#8EC9C4}
-.hero-illo svg{display:block;width:100%;height:auto}
-.facts{position:relative;z-index:1;list-style:none;margin:0 0 1.15rem;padding:.15rem 0;text-align:left;border-top:3px solid var(--teal);border-bottom:3px solid var(--teal);background:repeating-linear-gradient(90deg, rgba(224,169,42,.12) 0 8px, transparent 8px 16px)}
-.facts li{display:grid;grid-template-columns:5.2rem 1fr;gap:.35rem .85rem;padding:.7rem 0;border-top:1px solid rgba(24,122,118,.25);align-items:start}
+.letter::before{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(139,30,98,.28);pointer-events:none}
+.letter h1{position:relative;z-index:1;font:400 2.05rem/1.05 var(--f-display);margin:0 0 .35rem;color:var(--ink);text-shadow:2px 2px 0 var(--gold);text-wrap:balance}
+.subhead{position:relative;z-index:1;font:400 1.05rem/1.25 var(--f-kicker);letter-spacing:.03em;color:var(--magenta-deep);margin:0 0 .35rem}
+.kicker-script{position:relative;z-index:1;font:400 1.5rem/1.15 var(--f-script);color:var(--magenta);margin:0 0 .95rem}
+.letter-photo{position:relative;z-index:1;width:min(58%,240px);margin:0 auto 1.15rem}
+.pc-face .polaroid{transform:rotate(-1.4deg);z-index:3}
+.letter-photo .polaroid{width:100%;margin:0;transform:rotate(-3.2deg)}
+.facts{position:relative;z-index:1;list-style:none;margin:0 0 1.15rem;padding:.15rem 0;text-align:left;border-top:3px solid var(--magenta);border-bottom:3px solid var(--magenta);background:repeating-linear-gradient(90deg, rgba(240,201,74,.16) 0 8px, transparent 8px 16px)}
+.facts li{display:grid;grid-template-columns:5.2rem 1fr;gap:.35rem .85rem;padding:.7rem 0;border-top:1px solid rgba(139,30,98,.22);align-items:start}
 .facts li:first-child{border-top:0}
-.facts .lbl{font:400 .68rem/1.4 var(--f-kicker);letter-spacing:.14em;text-transform:uppercase;color:var(--coral-deep);padding-top:.2rem}
+.facts .lbl{font:400 .68rem/1.4 var(--f-kicker);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta-deep);padding-top:.2rem}
 .facts .val{font:700 1.02rem/1.4 var(--f-body);color:var(--ink);margin:0}
-.facts a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:3px}
-.facts a:hover{color:var(--coral-deep)}
+.facts a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.facts a:hover{color:var(--magenta-deep)}
 .body,.closer{position:relative;z-index:1;font:700 1.02rem/1.55 var(--f-body);margin:0 0 .85rem;color:var(--ink);text-align:left}
 .agenda-label{position:relative;z-index:1;font:800 1.02rem/1.4 var(--f-body);text-align:left;margin:.15rem 0 .4rem;color:var(--ink)}
 .agenda{position:relative;z-index:1;list-style:none;margin:0 0 1.15rem;padding:0;text-align:left}
-.agenda>li{position:relative;padding:.55rem 0 .55rem 1.35rem;font:700 1.02rem/1.45 var(--f-body);color:var(--ink);border-bottom:1px solid rgba(24,122,118,.22)}
+.agenda>li{position:relative;padding:.55rem 0 .55rem 1.35rem;font:700 1.02rem/1.45 var(--f-body);color:var(--ink);border-bottom:1px solid rgba(139,30,98,.2)}
 .agenda>li:last-child{border-bottom:0}
-.agenda>li::before{content:"";position:absolute;left:0;top:.85rem;width:.55rem;height:.55rem;background:var(--coral);border:1.5px solid var(--ink);transform:rotate(45deg)}
-.agenda a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:3px}
-.agenda a:hover{color:var(--coral-deep)}
+.agenda>li::before{content:"";position:absolute;left:0;top:.85rem;width:.55rem;height:.55rem;background:var(--gold);border:1.5px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--bauble)}
+.agenda a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.agenda a:hover{color:var(--magenta-deep)}
 .agenda .ch-line{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding-left:0}
 .agenda .ch-line::before{display:none}
 .agenda .ch-line img{width:52px;height:52px;object-fit:cover;border:2px solid var(--ink);display:block}
 .love{position:relative;z-index:1;font:700 1.02rem/1.45 var(--f-body);margin:1rem 0 0;text-align:center;color:var(--ink)}
-.sign{font:400 1.9rem/1.2 var(--f-script);color:var(--coral-deep);margin:.15rem 0 0}
-.rsvp{position:relative;z-index:1;margin:1.2rem 0 0;padding:1.1rem .85rem 1.15rem;background:var(--teal);color:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--mustard)}
-.rsvp h2{font:400 .78rem/1 var(--f-kicker);letter-spacing:.12em;color:var(--mustard);margin:0 0 .45rem}
-.rsvp .how{margin:0 0 .85rem;font:700 .95rem/1.45 var(--f-body);color:var(--paper)}
-.rsvp-btn{display:block;width:100%;text-align:center;background:var(--coral);color:var(--paper)!important;text-decoration:none!important;font:400 1.05rem/1 var(--f-kicker);letter-spacing:.08em;text-transform:uppercase;padding:1.05rem 1rem .95rem;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--mustard);-webkit-tap-highlight-color:transparent}
-.rsvp-btn:hover{background:var(--coral-deep)}
-.rsvp-btn:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
-.rsvp .alts{margin:.85rem 0 0;font:700 .95rem/1.5 var(--f-body);color:var(--paper)}
-.rsvp .alts a{color:var(--mustard);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.sign{font:400 1.9rem/1.2 var(--f-script);color:var(--magenta);margin:.15rem 0 0}
+.rsvp{position:relative;z-index:1;margin:1.2rem 0 0;padding:1.1rem .85rem 1.15rem;background:linear-gradient(180deg,#3A1458,#2A0B3D);color:var(--cream);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--gold)}
+.rsvp h2{font:400 .78rem/1 var(--f-kicker);letter-spacing:.12em;color:var(--gold);margin:0 0 .45rem}
+.rsvp .how{margin:0 0 .85rem;font:700 .95rem/1.45 var(--f-body);color:var(--cream)}
+.rsvp-btn{display:block;width:100%;text-align:center;background:var(--bauble);color:var(--cream)!important;text-decoration:none!important;font:400 1.05rem/1 var(--f-kicker);letter-spacing:.08em;text-transform:uppercase;padding:1.05rem 1rem .95rem;border:3px solid var(--gold-soft);box-shadow:3px 3px 0 var(--gold);-webkit-tap-highlight-color:transparent}
+.rsvp-btn:hover{background:#C41E1E}
+.rsvp-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rsvp .alts{margin:.85rem 0 0;font:700 .95rem/1.5 var(--f-body);color:var(--cream)}
+.rsvp .alts a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
 .lockup{margin-top:16px;text-align:center;z-index:2}
-.lockup .name{display:block;font:400 .95rem/1 var(--f-kicker);letter-spacing:.12em;text-transform:uppercase;color:var(--mustard)}
-.lockup .studio{display:block;font:400 1.5rem/1 var(--f-script);color:var(--paper);margin-top:.15rem}
-.credit{margin:12px auto 0;max-width:var(--card-w);font:600 .75rem/1.4 var(--f-body);color:rgba(251,241,216,.7);text-align:center;opacity:0}
+.lockup .name{display:block;font:400 .95rem/1 var(--f-kicker);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.lockup .studio{display:block;font:400 1.5rem/1 var(--f-script);color:var(--pink);margin-top:.15rem}
+.credit{margin:12px auto 0;max-width:var(--card-w);font:600 .75rem/1.4 var(--f-body);color:rgba(255,246,234,.72);text-align:center;opacity:0}
 .page:has(.is-open) .credit{opacity:1}
 .is-open .postcard{position:absolute;left:0;right:0;top:0;transform:translateY(24px) scale(.9);opacity:0;pointer-events:none;filter:blur(1px);transition:transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease, filter .6s ease}
 .postcard{transition:transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease, filter .6s ease}
@@ -194,10 +259,10 @@ body{
   .letter h1{font-size:2.45rem}
   .pc-title{font-size:2.05rem}
   .body,.closer,.agenda>li{font-size:1.06rem}
-  .pc-face{min-height:470px;padding:22px 20px 24px}
+  .pc-face{min-height:470px;padding:20px 18px 22px}
 }
 @media (prefers-reduced-motion:reduce){
-  .hint{animation:none}
+  .hint,.star,.light{animation:none}
   .postcard,.letter{transition:none}
 }
 </style>
@@ -206,117 +271,145 @@ body{
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="halftone" aria-hidden="true"></div>
+<svg class="sky-stars" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <circle class="star" cx="30" cy="40" r="1.4"/>
+  <circle class="star s2" cx="80" cy="90" r="1.1"/>
+  <circle class="star s3" cx="140" cy="30" r="1.6"/>
+  <circle class="star" cx="200" cy="70" r="1.2"/>
+  <circle class="star s2" cx="260" cy="25" r="1.5"/>
+  <circle class="star s3" cx="320" cy="80" r="1.1"/>
+  <circle class="star" cx="370" cy="45" r="1.7"/>
+  <circle class="star s2" cx="50" cy="160" r="1"/>
+  <circle class="star s3" cx="180" cy="140" r="1.3"/>
+  <circle class="star" cx="300" cy="150" r="1.1"/>
+  <circle class="star s2" cx="360" cy="200" r="1.4"/>
+  <circle class="star s3" cx="20" cy="230" r="1.2"/>
+  <circle class="star" cx="110" cy="210" r="1"/>
+</svg>
 <main class="page">
-  <svg class="wave-trim" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 18 Q 25 4 50 18 T 100 18 T 150 18 T 200 18 T 250 18 T 300 18 T 350 18 T 400 18 V28 H0Z" fill="#187A76"/>
-    <path d="M0 22 Q 25 10 50 22 T 100 22 T 150 22 T 200 22 T 250 22 T 300 22 T 350 22 T 400 22 V28 H0Z" fill="#E0A92A"/>
-    <path d="M0 25 Q 25 16 50 25 T 100 25 T 150 25 T 200 25 T 250 25 T 300 25 T 350 25 T 400 25 V28 H0Z" fill="#E15A4A"/>
-  </svg>
   <div class="stage" id="stage">
     <button class="postcard" type="button" id="openCard" aria-expanded="false" aria-controls="letter" aria-label="Open the invitation to A Very McCarthy Christmas">
       <span class="pc-face">
-        <span class="sunburst" aria-hidden="true"></span>
+        <svg class="card-stars" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true">
+          <circle class="star" cx="24" cy="36" r="1.5" fill="#FFE28A"/>
+          <circle class="star s2" cx="70" cy="70" r="1.2" fill="#fff"/>
+          <circle class="star s3" cx="200" cy="28" r="1.4" fill="#F4A3C7"/>
+          <circle class="star" cx="300" cy="58" r="1.3" fill="#FFE28A"/>
+          <circle class="star s2" cx="330" cy="100" r="1.1" fill="#fff"/>
+          <circle class="star s3" cx="48" cy="110" r="1.2" fill="#FFE28A"/>
+        </svg>
         <span class="pc-head">
-        <span class="pc-kicker">Greetings from</span>
-        <span class="pc-place">The Entrance</span>
-        <span class="stamp" aria-hidden="true">
-          <svg viewBox="0 0 28 32" fill="none">
-            <path d="M14 2 L17 11 H14 L16 20 H12 L14 11 H11 Z" fill="#2E6B4F"/>
-            <circle cx="11" cy="9" r="2" fill="#E15A4A"/>
-            <circle cx="17" cy="12" r="2" fill="#E0A92A"/>
-            <circle cx="13" cy="16" r="2" fill="#187A76"/>
-            <rect x="13" y="20" width="2" height="10" fill="#5A3E2E"/>
-          </svg>
-          <b>AUSTRALIA</b>
-          <em>12 DEC</em>
-        </span>
+          <span class="pc-kicker">Greetings from</span>
+          <span class="pc-place">The Entrance</span>
+          <span class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 28 32" fill="none">
+              <path d="M14 2 L17 11 H14 L16 20 H12 L14 11 H11 Z" fill="#1B5A36"/>
+              <circle cx="11" cy="9" r="2" fill="#E23B3B"/>
+              <circle cx="17" cy="12" r="2" fill="#F0C94A"/>
+              <circle cx="13" cy="16" r="2" fill="#C4458A"/>
+              <rect x="13" y="20" width="2" height="10" fill="#5A3E2E"/>
+            </svg>
+            <b>AUSTRALIA</b>
+            <em>12 DEC</em>
+          </span>
         </span>
         <span class="pc-title">A Very McCarthy Christmas</span>
-        <span class="pc-beer">“Let’s just have a beer!”</span>
-        <span class="umbrellas" aria-hidden="true">
-          <svg viewBox="0 0 72 80"><g>
-            <path d="M36 44 L6 42 A30 28 0 0 1 16 20 Z" fill="#E15A4A"/>
-            <path d="M36 44 L16 20 A30 28 0 0 1 36 14 Z" fill="#E0A92A"/>
-            <path d="M36 44 L36 14 A30 28 0 0 1 56 20 Z" fill="#187A76"/>
-            <path d="M36 44 L56 20 A30 28 0 0 1 66 42 Z" fill="#F08C3A"/>
-            <rect x="34.4" y="44" width="3.2" height="32" fill="#2C1B12"/>
-          </g></svg>
-          <svg viewBox="0 0 72 80"><g>
-            <path d="M36 44 L6 42 A30 28 0 0 1 16 20 Z" fill="#187A76"/>
-            <path d="M36 44 L16 20 A30 28 0 0 1 36 14 Z" fill="#F08C3A"/>
-            <path d="M36 44 L36 14 A30 28 0 0 1 56 20 Z" fill="#E0A92A"/>
-            <path d="M36 44 L56 20 A30 28 0 0 1 66 42 Z" fill="#E15A4A"/>
-            <rect x="34.4" y="44" width="3.2" height="32" fill="#2C1B12"/>
-          </g></svg>
-          <svg viewBox="0 0 72 80"><g>
-            <path d="M36 44 L6 42 A30 28 0 0 1 16 20 Z" fill="#E0A92A"/>
-            <path d="M36 44 L16 20 A30 28 0 0 1 36 14 Z" fill="#E15A4A"/>
-            <path d="M36 44 L36 14 A30 28 0 0 1 56 20 Z" fill="#F6E6C8"/>
-            <path d="M36 44 L56 20 A30 28 0 0 1 66 42 Z" fill="#187A76"/>
-            <rect x="34.4" y="44" width="3.2" height="32" fill="#2C1B12"/>
-          </g></svg>
+        <span class="pc-palms" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="bR" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FF8A8A"/><stop offset="50%" stop-color="#E23B3B"/><stop offset="100%" stop-color="#8B1212"/></radialGradient>
+              <radialGradient id="bG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF3B0"/><stop offset="50%" stop-color="#F0C94A"/><stop offset="100%" stop-color="#A07A10"/></radialGradient>
+              <radialGradient id="bS" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#D5D8E6"/><stop offset="100%" stop-color="#7A7E90"/></radialGradient>
+            </defs>
+            <path d="M100 200 C96 150 100 110 108 78" stroke="#7A4424" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M108 78 Q96 18 108 2 Q120 18 108 78" fill="#1E7A45"/>
+            <path d="M108 78 Q58 32 16 14 Q66 52 108 78" fill="#259A55"/>
+            <path d="M108 78 Q48 68 8 78 Q58 80 108 78" fill="#186A3A"/>
+            <path d="M108 78 Q58 102 22 132 Q70 100 108 78" fill="#1E7A45"/>
+            <path d="M108 78 Q156 28 196 12 Q154 52 108 78" fill="#259A55"/>
+            <path d="M108 78 Q168 68 200 82 Q160 80 108 78" fill="#186A3A"/>
+            <path d="M108 78 Q160 108 196 136 Q152 100 108 78" fill="#1E7A45"/>
+            <circle class="light" cx="48" cy="40" r="5" fill="#F0C94A"/>
+            <circle class="light" cx="150" cy="30" r="5" fill="#E86BA8"/>
+            <circle class="light" cx="88" cy="16" r="4.6" fill="#7BE0C8"/>
+            <circle class="light" cx="24" cy="76" r="5" fill="#FFE28A"/>
+            <circle class="light" cx="178" cy="70" r="5" fill="#F0C94A"/>
+            <line x1="78" y1="78" x2="70" y2="100" stroke="#3A2010" stroke-width="1.5"/>
+            <circle cx="70" cy="108" r="8" fill="url(#bR)"/><circle cx="68" cy="104.5" r="2.2" fill="#fff" opacity=".55"/>
+            <line x1="140" y1="78" x2="150" y2="98" stroke="#3A2010" stroke-width="1.5"/>
+            <circle cx="152" cy="106" r="8" fill="url(#bG)"/><circle cx="150" cy="102.5" r="2.2" fill="#fff" opacity=".55"/>
+            <circle cx="108" cy="42" r="6.5" fill="url(#bS)"/><circle cx="106.5" cy="39.5" r="1.8" fill="#fff" opacity=".65"/>
+          </svg>
+          <svg viewBox="0 0 200 200">
+            <path d="M92 200 C98 150 102 110 88 78" stroke="#7A4424" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <path d="M88 78 Q76 18 88 2 Q100 18 88 78" fill="#186A3A"/>
+            <path d="M88 78 Q38 34 4 16 Q46 54 88 78" fill="#259A55"/>
+            <path d="M88 78 Q28 68 0 76 Q40 80 88 78" fill="#1E7A45"/>
+            <path d="M88 78 Q38 106 8 136 Q50 100 88 78" fill="#186A3A"/>
+            <path d="M88 78 Q142 26 198 10 Q146 52 88 78" fill="#259A55"/>
+            <path d="M88 78 Q158 66 200 80 Q148 80 88 78" fill="#1E7A45"/>
+            <path d="M88 78 Q150 110 192 140 Q140 100 88 78" fill="#186A3A"/>
+            <circle class="light" cx="36" cy="38" r="5" fill="#F0C94A"/>
+            <circle class="light" cx="148" cy="26" r="5" fill="#E86BA8"/>
+            <circle class="light" cx="72" cy="14" r="4.6" fill="#7BE0C8"/>
+            <circle class="light" cx="176" cy="68" r="5" fill="#FFE28A"/>
+            <circle class="light" cx="12" cy="80" r="5" fill="#F0C94A"/>
+            <line x1="54" y1="78" x2="44" y2="100" stroke="#3A2010" stroke-width="1.5"/>
+            <circle cx="44" cy="108" r="8" fill="url(#bG)"/><circle cx="42" cy="104.5" r="2.2" fill="#fff" opacity=".55"/>
+            <line x1="128" y1="78" x2="140" y2="98" stroke="#3A2010" stroke-width="1.5"/>
+            <circle cx="142" cy="106" r="8" fill="url(#bR)"/><circle cx="140" cy="102.5" r="2.2" fill="#fff" opacity=".55"/>
+            <circle cx="88" cy="40" r="6.5" fill="url(#bS)"/><circle cx="86.5" cy="37.5" r="1.8" fill="#fff" opacity=".65"/>
+          </svg>
         </span>
-        <svg class="pc-waves" viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 12 Q 20 0 40 12 T 80 12 T 120 12 T 160 12 T 200 12 T 240 12 T 280 12 T 320 12 T 360 12 V28 H0Z" fill="#187A76"/>
-          <path d="M0 18 Q 20 8 40 18 T 80 18 T 120 18 T 160 18 T 200 18 T 240 18 T 280 18 T 320 18 T 360 18 V28 H0Z" fill="#F08C3A"/>
-        </svg>
+        <span class="polaroid">
+          <span class="tape t1" aria-hidden="true"></span>
+          <img src="media/beach-xmas.jpg" width="897" height="1400" alt="Faded photo of a decorated Christmas tree with a Santa hat on a white sand beach, a couple sitting in deck chairs beside a picnic basket and a striped beach rug">
+          <span class="cap">Christmas at the beach</span>
+        </span>
+        <span class="pc-beer">“Let’s just have a beer!”</span>
+        <div class="pc-sand" aria-hidden="true">
+          <svg class="sand-fill" viewBox="0 0 360 84" preserveAspectRatio="none">
+            <path d="M0 30 Q 40 16 90 28 T 180 22 T 270 28 T 360 18 V84 H0Z" fill="#F4E4C4"/>
+            <path d="M0 48 Q 50 34 100 48 T 200 40 T 300 48 T 360 38 V84 H0Z" fill="#E8D4A4"/>
+          </svg>
+          <svg class="sand-bits" viewBox="0 0 360 84" preserveAspectRatio="xMidYMax meet">
+            <g transform="translate(36,20)">
+              <path d="M22 2 L29 22 H15 Z" fill="#1E7A45"/>
+              <path d="M22 14 L32 36 H12 Z" fill="#186A3A"/>
+              <path d="M22 26 L34 50 H10 Z" fill="#1E7A45"/>
+              <rect x="20" y="50" width="4" height="10" fill="#7A4424"/>
+              <ellipse cx="22" cy="5" rx="9" ry="4.5" fill="#E23B3B"/>
+              <rect x="13" y="5" width="18" height="4.5" fill="#F4F0EA"/>
+              <circle cx="14" cy="10" r="2.8" fill="#F4F0EA"/>
+              <circle cx="16" cy="18" r="2.1" fill="#E23B3B"/>
+              <circle cx="28" cy="24" r="2.1" fill="#F0C94A"/>
+              <circle cx="17" cy="32" r="2.1" fill="#D5D8E6"/>
+              <circle cx="29" cy="38" r="2.1" fill="#E23B3B"/>
+            </g>
+            <g transform="translate(248,42)">
+              <path d="M8 18 L8 4 L28 1 L28 18 Z" fill="#C4458A"/>
+              <path d="M3 18 H33 L31 26 H5 Z" fill="#8B1E62"/>
+              <rect x="7" y="8" width="20" height="3" fill="#F0C94A"/>
+              <rect x="42" y="12" width="24" height="16" rx="3" fill="#F0C94A" stroke="#2A1630" stroke-width="1.2"/>
+              <rect x="45" y="6" width="18" height="8" rx="2" fill="#E23B3B"/>
+              <rect x="46" y="16" width="16" height="4" fill="#1C6B78"/>
+            </g>
+          </svg>
+        </div>
       </span>
     </button>
     <p class="hint" id="hint">Tap to open</p>
     <article class="letter" id="letter" aria-hidden="true">
-      <span class="sunburst" aria-hidden="true"></span>
       <h1 id="cardTitle" tabindex="-1">A Very McCarthy Christmas</h1>
       <p class="subhead">The Show. The Drinks. The Party.</p>
       <p class="kicker-script">“Let’s just have a beer!”</p>
 
-      <div class="hero-illo" aria-hidden="true">
-        <svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg">
-          <rect width="540" height="200" fill="#7EB8D4"/>
-          <circle cx="430" cy="48" r="36" fill="#E0A92A"/>
-          <g stroke="#F6E6C8" stroke-width="3">
-            <line x1="430" y1="8" x2="430" y2="0"/>
-            <line x1="430" y1="96" x2="430" y2="88"/>
-            <line x1="390" y1="48" x2="382" y2="48"/>
-            <line x1="478" y1="48" x2="470" y2="48"/>
-          </g>
-          <path d="M0 132 Q 80 118 140 128 T 280 124 T 420 128 T 540 122 V200 H0Z" fill="#C9A46A"/>
-          <path d="M0 150 Q 45 132 90 150 T 180 150 T 270 150 T 360 150 T 450 150 T 540 150 V200 H0Z" fill="#187A76"/>
-          <path d="M0 168 Q 45 154 90 168 T 180 168 T 270 168 T 360 168 T 450 168 T 540 168 V200 H0Z" fill="#F08C3A"/>
-          <path d="M0 182 Q 45 172 90 182 T 180 182 T 270 182 T 360 182 T 450 182 T 540 182 V200 H0Z" fill="#E0A92A"/>
-          <g transform="translate(70,86)">
-            <path d="M40 36 L8 34 A32 28 0 0 1 18 10 Z" fill="#E15A4A"/>
-            <path d="M40 36 L18 10 A32 28 0 0 1 40 4 Z" fill="#E0A92A"/>
-            <path d="M40 36 L40 4 A32 28 0 0 1 62 10 Z" fill="#187A76"/>
-            <path d="M40 36 L62 10 A32 28 0 0 1 72 34 Z" fill="#F08C3A"/>
-            <rect x="38.2" y="36" width="3.4" height="40" fill="#2C1B12"/>
-          </g>
-          <g transform="translate(210,70)">
-            <path d="M40 36 L8 34 A32 28 0 0 1 18 10 Z" fill="#187A76"/>
-            <path d="M40 36 L18 10 A32 28 0 0 1 40 4 Z" fill="#F08C3A"/>
-            <path d="M40 36 L40 4 A32 28 0 0 1 62 10 Z" fill="#E0A92A"/>
-            <path d="M40 36 L62 10 A32 28 0 0 1 72 34 Z" fill="#E15A4A"/>
-            <rect x="38.2" y="36" width="3.4" height="48" fill="#2C1B12"/>
-          </g>
-          <g transform="translate(350,92)">
-            <path d="M40 36 L8 34 A32 28 0 0 1 18 10 Z" fill="#E0A92A"/>
-            <path d="M40 36 L18 10 A32 28 0 0 1 40 4 Z" fill="#E15A4A"/>
-            <path d="M40 36 L40 4 A32 28 0 0 1 62 10 Z" fill="#F6E6C8"/>
-            <path d="M40 36 L62 10 A32 28 0 0 1 72 34 Z" fill="#187A76"/>
-            <rect x="38.2" y="36" width="3.4" height="36" fill="#2C1B12"/>
-          </g>
-          <g transform="translate(20,108)">
-            <path d="M18 0 L24 22 H18 L22 42 H14 L18 22 H12 Z" fill="#2E6B4F"/>
-            <circle cx="14" cy="16" r="3" fill="#E15A4A"/>
-            <circle cx="23" cy="20" r="3" fill="#E0A92A"/>
-            <circle cx="16" cy="28" r="3" fill="#187A76"/>
-            <rect x="17" y="42" width="2.2" height="14" fill="#5A3E2E"/>
-          </g>
-          <g transform="translate(490,138)">
-            <rect x="8" y="8" width="18" height="28" rx="7" fill="#E0A92A" stroke="#2C1B12" stroke-width="2"/>
-            <rect x="11" y="0" width="12" height="10" rx="2" fill="#C44738" stroke="#2C1B12" stroke-width="1.5"/>
-            <rect x="10" y="16" width="14" height="6" fill="#187A76"/>
-          </g>
-        </svg>
+      <div class="letter-photo">
+        <div class="polaroid">
+          <span class="tape t1" aria-hidden="true"></span>
+          <img src="media/beach-xmas.jpg" width="897" height="1400" alt="Faded photo of a decorated Christmas tree with a Santa hat on a white sand beach, a couple sitting in deck chairs beside a picnic basket and a striped beach rug">
+          <span class="cap">The Entrance</span>
+        </div>
       </div>
 
       <p class="body">We may have moved, but we’re still creating.</p>
@@ -369,12 +462,8 @@ body{
       </div>
     </article>
   </div>
-  <svg class="wave-trim bottom" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 0 H400 V8 Q 375 22 350 8 T 300 8 T 250 8 T 200 8 T 150 8 T 100 8 T 50 8 T 0 8Z" fill="#E15A4A"/>
-    <path d="M0 0 H400 V5 Q 375 16 350 5 T 300 5 T 250 5 T 200 5 T 150 5 T 100 5 T 50 5 T 0 5Z" fill="#E0A92A"/>
-  </svg>
   <p class="lockup"><span class="name">Annalisa McCarthy</span><span class="studio">Studio</span></p>
-  <p class="credit">A postcard from The Entrance.</p>
+  <p class="credit">A Christmas card from The Entrance.</p>
 </main>
 <script>
 (function(){
@@ -398,7 +487,7 @@ body{
       ctx.setTransform(dpr,0,0,dpr,0,0);
     }
     size();
-    const colors = ["#E15A4A","#E0A92A","#187A76","#F08C3A","#F6E6C8","#7BB8A8"];
+    const colors = ["#E23B3B","#F0C94A","#C4458A","#F4A3C7","#1C6B78","#FFF6EA","#D5D8E6"];
     const parts = [];
     const n = 70;
     const cx = window.innerWidth / 2;
